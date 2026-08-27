@@ -80,12 +80,12 @@ hermes-profiles/
 │   └── wonderer-methodology/
 └── profiles/
     ├── backend-engineer/             ← API implementation, service logic, database access
-    ├── brand-designer/               ← Brand identity, visual systems
+    ├── brand-designer/               ← Perception Architect — brand identity, visual systems, subconscious signals
     ├── copy-editor/                  ← Line-level editing, proofreading
     ├── curator/                      ← Knowledge management, atomic notes
     ├── data-architect/               ← Data modeling, pipelines, governance
     ├── data-engineer/                ← Database ops, ETL, migrations, data quality
-    ├── data-scientist/               ← Stats, causal inference, ML
+    ├── data-scientist/               ← Truth Extractor — stats, causal inference, empirical evidence
     ├── debugger/                     ← Root cause analysis, error diagnosis
     ├── editor/                       ← Structural editing, argument coherence
     ├── frontend-engineer/            ← UI components, state management, API integration, performance
@@ -102,10 +102,10 @@ hermes-profiles/
     ├── security-engineer/            ← Threat modeling, vulnerability assessment, security architecture
     ├── seo-specialist/               ← Search optimization, metadata
     ├── site-reliability-engineer/    ← SRE: reliability engineering, incident command, observability
-    ├── spec-driven-development/      ← SDD: spec authoring, task decomposition, verification, phase-gate review
+    ├── spec-driven-development/      ← SDD: spec authoring & validation; hands off to Planner for sequencing
     ├── technical-architect/          ← Systems architecture: C4 + ADRs + arc42
     ├── technical-writer/             ← API docs, READMEs, AGENTS.md, developer guides
-    ├── ux-designer/                  ← User journeys, accessibility
+    ├── ux-designer/                  ← Value Flow Architect — value delivery, cognitive load, intent-to-action
     ├── verifier/                     ← Pass/fail gatekeeping, evidence
     ├── wonderer/                     ← Lateral exploration, overlooked angles, adjacent possibilities
     └── writer/                       ← Drafting, voice, narrative flow

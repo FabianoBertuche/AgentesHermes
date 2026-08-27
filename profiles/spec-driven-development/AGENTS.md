@@ -5,7 +5,7 @@
 This profile is designed for two modes:
 
 ### Mode 1: Dedicated Agent
-Run with `hermes --profile spec-driven-development` to have a persistent agent that manages the full SDD pipeline — from specification through implementation and verification.
+Run with `hermes --profile spec-driven-development` to have a persistent agent that owns the spec-authoring stage of the SDD pipeline — from inception through approved specification, then hands off to the Planner.
 
 ### Mode 2: Specialist Delegate (Recommended)
 Delegate specific SDD phases to this profile from an orchestrator:
@@ -18,46 +18,36 @@ delegate_task(
 )
 ```
 
-The profile handles the full pipeline internally — spec → plan → delegate implementation → verify → review — and returns the path to the final artifact pyramid.
+The profile authors and validates the specification, then hands the approved spec to the Planner, who turns it into an execution sequence for the Verifier to judge against later. It returns the path to its finished artifact pyramid.
 
-## Delegation Patterns
+## Delegation Pattern
 
-### Full Pipeline (spec through verification)
+### Spec Authoring (primary scope)
 ```
 delegate_task(
-  goal="Implement [feature] from specification through verification",
+  goal="Write a specification for [feature] and produce SPEC.md",
   profile="spec-driven-development",
-  context="..."
+  context="..."  # background, requirements, user needs
 )
 ```
 
-The profile will: write SPEC.md → decompose into TASK-PLAN.md → generate CLAUDE.md → delegate implementation → verify against ACs → produce REVIEW.md.
+The profile will: write the Functional Specification → enumerate acceptance criteria, edge cases, and non-functional requirements → validate it for ambiguity → hand the approved spec to the Planner for sequencing. The Planner, not this profile, produces the TASK-PLAN; the Verifier, not this profile, judges the implementation against the acceptance criteria.
 
-### Partial Pipeline (start from existing spec)
-If a SPEC.md already exists, pass the path in the context:
+### Refine an Existing Spec
+If a SPEC.md already exists but is ambiguous or incomplete, pass the path in the context and the profile will refine it to handoff quality:
 ```
 delegate_task(
-  goal="Implement from existing spec and verify",
+  goal="Refine this spec to handoff quality",
   profile="spec-driven-development",
   context="SPEC.md at path/to/SPEC.md"
-)
-```
-
-### Review Gate Only
-To run a phase gate on existing artifacts:
-```
-delegate_task(
-  goal="Review [artifact] for Gate [N]",
-  profile="spec-driven-development",
-  context="Artifact at path/to/artifact.md"
 )
 ```
 
 ## Output
 
 The profile delivers a single filesystem path to the artifact pyramid's `00-index.md`. That file contains:
-- **L1:** Executive summary, phase status, key findings
-- **L2:** Per-dimension analysis (spec, plan, verification dimensions)
-- **L3:** Detailed dossiers (full AC matrices, failure evidence)
+- **L1:** Executive summary, spec status, key decisions
+- **L2:** Per-dimension analysis (functional spec, acceptance criteria, edge cases, non-functional requirements)
+- **L3:** Detailed dossiers (full AC matrices, requirement traceability, clarification log)
 
 Navigate down as needed. No summary is returned in the delegation response.

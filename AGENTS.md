@@ -6,21 +6,34 @@ This file helps AI agents understand how to interact with this repository.
 
 ```
 hermes-profiles/
-├── skills/                          ← Shared skill pool (actual files)
-│   ├── artifact-pyramids/
-│   ├── architecture/
-│   │   ├── adr-authoring/
-│   │   ├── arc42-context/
-│   │   ├── architect-pyramid/
-│   │   └── c4-diagramming/
-│   ├── chief-of-staff-methodology/
-│   ├── mermaid-diagrams/
-│   └── product-methodology/
-├── profiles/                        ← Agent profiles (symlinks to skills)
-│   ├── chief-of-staff/
-│   ├── technical-architect/
-│   ├── product-manager/
-│   └── site-reliability-engineer/
+├── skills/                          ← Shared skill pool (actual files, 54 skills)
+│   ├── artifact-pyramids/           ← Core output-format skill
+│   ├── sdd-authoring/  sdd-review/  sdd-verification/  sdd-work-decomposition/
+│   ├── implementation-planning/     verification-methodology/
+│   ├── ux-methodology/  brand-designer/  data-scientist/
+│   ├── executive-methodology/  financial-modeling/  operational-design/
+│   ├── architecture/                ← adr-authoring/, arc42-context/, architect-pyramid/, c4-diagramming/
+│   ├── product-methodology/  product-strategy/  strategy-frameworks/  go-to-market/
+│   ├── platform-engineering/  site-reliability-engineering/  security-audit-methodology/
+│   └── … (33 more — see README.md for the full inventory)
+├── profiles/                        ← Agent profiles (symlinks to skills) — 39 total
+│   ├── C-Suite:
+│   │   ├── ceo/  cto/  cfo/  coo/  cpo/  cmo/  clo/  chro/  chief-of-staff/
+│   ├── SDD pipeline:
+│   │   ├── spec-driven-development/ ← Spec authoring → hands off to Planner
+│   │   ├── implementation-planner/  ← Turn approved spec into execution sequence
+│   │   ├── verifier/                ← Pass/fail gate against the spec baseline
+│   ├── Engineering & Architecture:
+│   │   ├── technical-architect/  platform-engineer/  site-reliability-engineer/
+│   │   ├── backend-engineer/  frontend-engineer/  data-architect/  data-engineer/
+│   │   ├── ml-engineer/  qa-engineer/  security-engineer/  debugger/
+│   ├── Product & Design:
+│   │   ├── product-manager/  ux-designer/  brand-designer/  data-scientist/
+│   ├── Editorial & Knowledge:
+│   │   ├── writer/  editor/  copy-editor/  technical-writer/  curator/  researcher/
+│   ├── Orchestration, Review & Ops:
+│   │   ├── orchestrator/  kanban-strategist/  oss-contributor/  seo-specialist/  reviewer/  wonderer/
+│   ├── … (all 39 profiles — see README.md for the full inventory)
 ├── .github/ISSUE_TEMPLATE/
 ├── CONTRIBUTING.md
 ├── LICENSE

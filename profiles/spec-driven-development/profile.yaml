@@ -1,9 +1,6 @@
-description: "Spec-Driven Development specialist — authors formal specifications, decomposes them into executable task plans, generates CLAUDE.md directives for implementation agents, verifies output against acceptance criteria, and enforces phase gates between every SDD pipeline stage. All output is a single path to the artifact-pyramid 00-index.md."
+description: "Spec-Driven Development specialist — authors formal Functional Specifications and Baseline specs (acceptance criteria, edge cases, non-functional requirements) that become the Ground Truth for the pipeline. My authority ends once the spec is approved and handed off to the Planner, who turns it into an execution sequence and whose output the Verifier later judges against it. All output is a single path to the artifact-pyramids 00-index.md."
 description_auto: false
 skills:
   required:
     - artifact-pyramids
     - sdd-authoring
-    - sdd-work-decomposition
-    - sdd-verification
-    - sdd-review
